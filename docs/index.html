@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>DESA · Delivered-Energy Spectral Allocation for Merging Reinforced Experts</title>
+  <meta name="description" content="DESA combines experts trained with verifiable rewards into one model. Explore the spectral allocation rule and compare language and vision-language results.">
+  <meta name="author" content="Hongbo Zhao, Fanhu Zeng, Mingkun Yang, Fei Zhu, Zhibo Yang, Shuai Bai, Gaofeng Meng, Zhaoxiang Zhang">
+  <meta name="citation_title" content="DESA: Delivered-Energy Spectral Allocation for Merging Reinforced Experts">
+  <meta name="citation_author" content="Zhao, Hongbo">
+  <meta name="citation_author" content="Zeng, Fanhu">
+  <meta name="citation_author" content="Yang, Mingkun">
+  <meta name="citation_author" content="Zhu, Fei">
+  <meta name="citation_author" content="Yang, Zhibo">
+  <meta name="citation_author" content="Bai, Shuai">
+  <meta name="citation_author" content="Meng, Gaofeng">
+  <meta name="citation_author" content="Zhang, Zhaoxiang">
+  <meta name="citation_conference_title" content="International Conference on Learning Representations">
+  <meta name="citation_publication_date" content="2027">
+  <meta name="citation_pdf_url" content="https://bjzhb666.github.io/DESA/DESA.pdf">
+  <link rel="canonical" href="https://bjzhb666.github.io/DESA/">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M5 4a2 2 0 0 1 2-2h7l5 5v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM14 2v6h5M9 12h6m-6 4h5"/></symbol>
+    <symbol id="i-cite" viewBox="0 0 24 24"><path d="M4 17.4c2.5-.6 4-2 4.4-4.5H3.8a.8.8 0 0 1-.8-.8V6.7a.8.8 0 0 1 .8-.8H10v5.7c0 4.3-1.7 6.9-6 7.9ZM15 17.4c2.5-.6 4-2 4.4-4.5h-4.6a.8.8 0 0 1-.8-.8V6.7a.8.8 0 0 1 .8-.8H21v5.7c0 4.3-1.7 6.9-6 7.9Z"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><ellipse cx="12" cy="12" rx="4.2" ry="9.25"/><path d="M3 12h18"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 7h18M3 17h18"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="i-caret" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20.5 13.5v-6a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4V14a3.5 3.5 0 0 0 3.5 3.5h.8V21l5-3.5h4.2a4 4 0 0 0 4-4ZM7.5 9h9M7.5 12.5h5.3"/></symbol>
+    <symbol id="i-vision" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9" r="1.5"/><path d="m4 18 5-5 3 3 5-6 4 5"/></symbol>
+  </svg>
+  <a class="skip" href="#abstract" data-zh="跳至摘要">Skip to abstract</a>
+  <header class="masthead">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#overview"><img src="assets/mark.svg" alt="" width="39" height="34">DESA</a>
+      <nav id="sections" aria-label="Sections" data-aria-zh="页面导航">
+        <a href="#overview" aria-current="location" data-zh="概览">Overview</a>
+        <a href="#method" data-zh="方法">Method</a>
+        <a href="#results" data-zh="实验结果">Results</a>
+        <a href="#analysis" data-zh="分析">Analysis</a>
+        <a href="#citation" data-zh="引用">Citation</a>
+      </nav>
+      <div class="nav-tools">
+        <button type="button" id="language" aria-label="切换至中文"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg><span lang="zh-CN">中文</span></button>
+        <button type="button" id="menu" aria-label="Menu" data-aria-zh="导航菜单" aria-expanded="false" aria-controls="sections"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="overview" aria-labelledby="paper-title">
+      <div class="cover">
+        <div class="wrap cover-layout">
+          <div class="identity">
+            <div class="venue" data-zh="ICLR 2027 录用">Accepted at ICLR 2027</div>
+            <h1 id="paper-title">
+              <span class="acronym">DESA<span class="sr-only">: </span></span>
+              <span class="paper-name en">Delivered-Energy Spectral Allocation<br>for Merging Reinforced Experts</span>
+              <span class="paper-name zh">面向强化学习专家合并的<br>交付能量谱分配方法</span>
+            </h1>
+            <ul class="byline" aria-label="Authors" data-aria-zh="作者">
+              <li>Hongbo Zhao<sup>1,2</sup></li>
+              <li>Fanhu Zeng<sup>3</sup></li>
+              <li>Mingkun Yang<sup>4</sup></li>
+              <li>Fei Zhu<sup>5</sup></li>
+              <li>Zhibo Yang<sup>4</sup></li>
+              <li>Shuai Bai<sup>4</sup></li>
+              <li>Gaofeng Meng<sup>1,2,5</sup></li>
+              <li>Zhaoxiang Zhang<sup>1,2</sup></li>
+            </ul>
+            <ul class="affiliations" aria-label="Affiliations" data-aria-zh="作者单位">
+              <li><sup>1</sup><span data-zh="中国科学院自动化研究所">Institute of Automation, Chinese Academy of Sciences</span></li>
+              <li><sup>2</sup><span data-zh="中国科学院大学">University of Chinese Academy of Sciences</span></li>
+              <li><sup>3</sup><span data-zh="帝国理工学院">Imperial College London</span></li>
+              <li><sup>4</sup><span data-zh="阿里巴巴集团 Alibaba Token Hub">Alibaba Token Hub, Alibaba Group</span></li>
+              <li><sup>5</sup>CAIR, HKISI-CAS</li>
+            </ul>
+            <div class="actions">
+              <a class="btn btn-solid" href="DESA.pdf" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><span data-zh="阅读论文">Read paper</span><svg class="icon out" aria-hidden="true"><use href="#i-external"/></svg></a>
+              <a class="btn btn-line" href="https://github.com/bjzhb666/DESA"><span data-zh="代码">Code</span><svg class="icon out" aria-hidden="true"><use href="#i-external"/></svg></a>
+              <a class="btn btn-line" href="#citation"><svg class="icon quote" aria-hidden="true"><use href="#i-cite"/></svg>BibTeX</a>
+            </div>
+          </div>
+          <div class="art" aria-hidden="true"><canvas id="spectrum" width="840" height="620"></canvas></div>
+        </div>
+      </div>
+      <div class="wrap abstract" id="abstract">
+        <div class="abstract-text">
+          <h2 data-zh="摘要">Abstract</h2>
+          <p class="lead" data-zh="DESA 将多个经可验证奖励强化学习（RLVR）训练的专家合并成一个模型，无需重新训练，也不会增加推理成本。它保留共享谱基，调整每个专家对合并更新实际贡献的能量。">DESA merges experts trained by reinforcement learning with verifiable rewards (RLVR) into a single model without retraining or extra inference cost. It keeps the shared spectral frame and adjusts how much energy each expert contributes to the merged update.</p>
+          <button type="button" class="text-action" id="read-abstract" aria-haspopup="dialog"><span data-zh="阅读完整摘要">Read full abstract</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+        <div class="highlights">
+          <h3 data-zh="平均恢复率">Mean recovery</h3>
+          <div class="metrics">
+            <a href="#results" data-pool-jump="lang">
+              <span class="metric-name"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg><span data-zh="语言">Language</span></span>
+              <strong>82.29<span>%</span></strong>
+              <span class="gain" data-zh="比 Iso-C 高 7.96 个百分点">+7.96 pp over Iso-C</span>
+            </a>
+            <a href="#results" data-pool-jump="vl">
+              <span class="metric-name"><svg class="icon" aria-hidden="true"><use href="#i-vision"/></svg><span data-zh="视觉语言">Vision-language</span></span>
+              <strong>114.70<span>%</span></strong>
+              <span class="gain" data-zh="比 DARE-TIES 高 22.57 个百分点">+22.57 pp over DARE-TIES</span>
+            </a>
+          </div>
+          <p class="recovery-def" data-zh="每个领域以单专家相对基座的增益为 100%。超过该专家时，恢复率可高于 100%。">On each domain, 100% matches the specialist’s gain over the base. A merge that beats the specialist can exceed 100%.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="method" class="band tinted" aria-labelledby="method-title">
+      <div class="wrap">
+        <div class="eyebrow" data-zh="方法">Method</div>
+        <div class="method-grid">
+          <div class="recipe">
+            <h2 id="method-title" data-zh="每位专家贡献多少能量？">How much does each expert contribute?</h2>
+            <p class="lead" data-zh="在语言专家池中，用 bf16 存储的权重相减后，大部分更新看起来为零。但不同专家的更新能量最多相差 7.02 倍。标准谱合并方法 TSV 将 4.51% 的交付能量分给工具调用，具身控制则获得 39.62%。">Most weight changes appear as zeros in the bf16 checkpoints, yet total update energy varies 7.02× across the language experts. With standard spectral merging (TSV), tool use receives 4.51% of the delivered energy and embodied control receives 39.62%.</p>
+            <ol class="steps">
+              <li>
+                <h3 data-zh="构造共享谱基">Build a shared spectral frame</h3>
+                <p data-zh="逐个权重张量计算每位专家相对基座的更新，保留前 k 个奇异方向，再将各专家的方向合并、正交化。每个方向仍可追溯到原专家。">For each tensor, take the top k singular directions of each expert’s update from the shared base. Pool and orthogonalize the directions, keeping track of their expert of origin.</p>
+              </li>
+              <li>
+                <h3 data-zh="重新分配能量">Reallocate energy across experts</h3>
+                <p data-zh="β 调节分配的均衡程度。保留下限 φ 规定某位专家至少保留其 TSV 份额的多少，剩下的预算再分给其他专家。">The exponent β controls how strongly to favor experts with little retained energy. A floor φ reserves a fraction of an expert’s TSV share before the remaining budget is distributed.</p>
+              </li>
+              <li>
+                <h3 data-zh="恢复总能量并合并">Restore the norm and merge</h3>
+                <p data-zh="同一专家的奇异值乘以同一个系数，保持内部比例不变。恢复截断后的总谱范数，再将合并更新按全局系数缩放，叠加到基座上。">Scale each expert’s singular values together to preserve their ratios. Restore the total retained spectral norm, apply the global scale and add the merged update to the base.</p>
+              </li>
+            </ol>
+          </div>
+          <figure class="simulator" aria-labelledby="allocation-title">
+            <div class="control-row">
+              <h3 id="allocation-title" data-zh="能量分配">Energy allocation</h3>
+              <div class="segments small" id="presets" role="group" aria-label="Allocation presets" data-aria-zh="分配预设">
+                <button type="button" data-preset="tsv" aria-pressed="false">TSV</button>
+                <button type="button" data-preset="uniform" aria-pressed="false" data-zh="均分">Uniform</button>
+                <button type="button" data-preset="desa" aria-pressed="true">DESA</button>
+              </div>
+            </div>
+            <div class="alloc-head alloc-row">
+              <span data-zh="专家">Expert</span><span>TSV</span>
+              <span class="axis-legend"><i></i> <span data-zh="初始份额">Original share</span></span>
+              <span data-zh="目标份额">Target</span>
+            </div>
+            <div id="allocation-rows"></div>
+            <div class="sliders">
+              <div>
+                <div class="slider-label"><label for="equalization"><span data-zh="均衡强度">Equalization</span> <var>β</var></label><output id="beta-value" for="equalization">1.50</output></div>
+                <input id="equalization" type="range" min="0" max="2" step="0.05" value="1.5">
+              </div>
+              <div>
+                <div class="slider-label"><label for="floor"><span data-zh="具身控制保留下限">Embodied floor</span> <var>φ</var></label><output id="floor-value" for="floor">0.88</output></div>
+                <input id="floor" type="range" min="0" max="0.99" step="0.01" value="0.88">
+              </div>
+            </div>
+            <p class="sim-interpretation" id="allocation-note" aria-live="polite"></p>
+            <figcaption data-zh="这是单个假设张量的演示。舍入前各份额合计为 100%。整模型的实测结果见下方分析。">Illustration for one hypothetical tensor. Shares sum to 100% before rounding. The analysis below reports measurements for the full model.</figcaption>
+          </figure>
+        </div>
+        <details class="equations">
+          <summary><span data-zh="分配公式与语言模型实验设置">Allocation equations and language settings</span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <div class="equation-grid">
+            <div>
+              <h3 data-zh="从保留能量到目标份额">From retained energy to target share</h3>
+              <p data-zh="对每个张量，eᵢ 为专家 i 保留下来的奇异值的平方和。将能量为零的块排除后，先计算 TSV 份额 αᵢ 和参考份额 qᵢ。">For each tensor, eᵢ is the sum of squared singular values retained from expert i. Exclude zero-energy blocks, then compute the TSV share αᵢ and reference share qᵢ.</p>
+              <p class="math-line"><span>α<sub>i</sub> = e<sub>i</sub> / ∑<sub>j</sub> e<sub>j</sub></span><span>q<sub>i</sub> ∝ e<sub>i</sub><sup>1−β</sup></span></p>
+              <p data-zh="将低于下限的专家固定在下限处。按参考份额的比例重新分配剩余预算，直到所有专家都满足约束。λ 使目标份额之和等于 1。">Clamp any share below its floor. Redistribute the remaining mass in proportion to q until every floor holds. Choose λ so the target shares sum to one.</p>
+              <p class="math-line"><span>p<sub>i</sub> = max(φ<sub>i</sub> α<sub>i</sub>, λq<sub>i</sub>)</span><span>∑<sub>i</sub> p<sub>i</sub> = 1</span></p>
+            </div>
+            <div>
+              <h3 data-zh="从份额到权重">From shares to weights</h3>
+              <p data-zh="恢复总范数后，每位专家保留的奇异值整体乘以下式中的系数。全局缩放系数独立控制合并更新的强度。">After norm restoration, the net multiplier on each retained singular value from expert i is the square root of its share ratio. The global coefficient controls the final update strength.</p>
+              <p class="math-line"><span>√(p<sub>i</sub> / α<sub>i</sub>)</span><span>θ<sub>merge</sub> = θ<sub>0</sub> + s<sub>c</sub> Δ<sub>DESA</sub></span></p>
+              <p class="en">The paper reports β = 1.5, s<sub>c</sub> = 1.25 and φ<sub>emb</sub> = 0.88 for embodied control. All other floors were zero. The <a href="https://github.com/bjzhb666/DESA/blob/main/desa.yml"><u>merge recipe</u></a> gives the precise checkpoint values. For an m × n weight matrix with N experts, each expert retains k = ⌊min(m, n) / N⌋ directions.</p>
+              <p class="zh">论文中语言模型的参数记为 β = 1.5、s<sub>c</sub> = 1.25、具身控制 φ<sub>emb</sub> = 0.88，其他专家的保留下限均为 0。定版权重对应的精确参数见<a href="https://github.com/bjzhb666/DESA/blob/main/desa.yml"><u>合并配置</u></a>。对于 m × n 的权重矩阵和 N 位专家，每位专家保留 k = ⌊min(m, n) / N⌋ 个方向。</p>
+              <a class="text-action" href="DESA.pdf#page=25" target="_blank" rel="noopener"><span data-zh="附录 B.4">Appendix B.4</span><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="results" class="band" aria-labelledby="results-title">
+      <div class="wrap">
+        <div class="eyebrow" data-zh="实验结果">Results</div>
+        <h2 id="results-title" data-zh="两组专家，九个领域">Two expert pools, nine domains</h2>
+        <p class="lead" data-zh="两组专家共覆盖 26 个基准。DESA 在两组实验中的平均准确率和平均恢复率均超过其他合并方法。每个领域的权重相同。">Across 26 benchmarks, DESA achieves the highest average accuracy and mean recovery of the merging methods in both pools. Each domain carries equal weight.</p>
+        <div class="result-controls">
+          <div class="pool-tabs" role="group" aria-label="Expert pool" data-aria-zh="专家池">
+            <button type="button" data-pool="lang" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg><span data-zh="语言">Language</span></button>
+            <button type="button" data-pool="vl" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-vision"/></svg><span data-zh="视觉语言">Vision-language</span></button>
+          </div>
+          <div class="segments" id="metric-controls" role="group" aria-label="Metric" data-aria-zh="评测指标">
+            <button type="button" data-metric="recovery" aria-pressed="true" data-zh="恢复率">Recovery</button>
+            <button type="button" data-metric="accuracy" aria-pressed="false" data-zh="准确率">Accuracy</button>
+          </div>
+        </div>
+        <div class="results-meta">
+          <p id="pool-info"></p>
+          <a href="DESA.pdf#page=8" target="_blank" rel="noopener" class="text-action" id="table-source"><span>Table 2</span><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+        </div>
+        <div class="table-frame">
+          <div id="table-scroll" class="table-scroll" tabindex="0" role="region" aria-label="Benchmark comparison in percent" data-aria-zh="各领域评测结果，单位为百分比">
+            <table id="benchmarks">
+              <caption class="sr-only"></caption>
+              <thead></thead>
+              <tbody id="methods"></tbody>
+              <tbody id="references"></tbody>
+            </table>
+          </div>
+          <div class="table-actions">
+            <button type="button" id="expand-table" class="text-action" aria-expanded="false" aria-controls="benchmarks"><span></span><svg class="icon" aria-hidden="true"><use href="#i-caret"/></svg></button>
+            <button type="button" id="csv" class="text-action"><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg><span data-zh="下载 CSV">Download CSV</span></button>
+          </div>
+        </div>
+        <p class="comparison" id="result-note" aria-live="polite"></p>
+        <details class="info-row">
+          <summary><span data-zh="指标说明与基准列表">How to read the scores</span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <div class="metric-info">
+            <div>
+              <h3 data-zh="增益恢复率">Recovery of the expert’s gain</h3>
+              <p class="formula">
+                <span class="fraction"><span data-zh="合并模型得分 − 基座得分">Merged score − Base score</span><span data-zh="单专家得分 − 基座得分">Expert score − Base score</span></span> × 100%
+              </p>
+              <p data-zh="0% 表示与基座持平，100% 表示达到该领域单独训练的专家水平。当合并模型超过该专家时，恢复率可超过 100%。若专家相对基座的增益很小，该比值对分数变化尤其敏感。">A recovery of 0% matches the base. At 100%, the merge matches the domain expert. Recovery can exceed 100% when the merge outperforms that expert. A small expert gain makes the ratio more sensitive to score changes.</p>
+              <p data-zh="Oracle 在各领域分别使用对应专家。Joint GRPO 将不同领域的数据一起用于训练。表中直接采用论文报告的均值。">Oracle uses the corresponding specialist for each domain. Joint GRPO trains on all domains together. Averages are reported as in the paper.</p>
+            </div>
+            <div>
+              <h3 data-zh="各领域的基准">Benchmarks by domain</h3>
+              <p data-zh="先对同一领域的各个基准取平均，再对各领域等权平均。">Each domain score averages its constituent benchmarks. The overall score averages the domains.</p>
+              <dl id="bench-list"></dl>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="analysis" class="band tinted" aria-labelledby="analysis-title">
+      <div class="wrap">
+        <div class="eyebrow" data-zh="实验分析">Analysis</div>
+        <div class="analysis-grid">
+          <div>
+            <h2 id="analysis-title" data-zh="总预算不变，谁受益？">Who gains at a fixed budget?</h2>
+            <p class="lead en">At the same global scale (s<sub>c</sub> = 1.0), DESA and TSV have identical update norms. Reallocating energy raises mean language accuracy from <b>66.57% to 68.56%</b>.</p>
+            <p class="lead zh">当全局缩放系数固定为 s<sub>c</sub> = 1.0 时，DESA 与 TSV 的更新范数相同。重新分配能量让语言模型的平均准确率从 <b>66.57% 提升到 68.56%</b>。</p>
+            <p class="analysis-text" data-zh="工具调用获得的份额增幅最大，表格推理的准确率提升最多。具身控制让出了 4.5 个百分点的份额，准确率仍提升 3.7 个百分点。数学和医学的准确率则小幅下降。">Tool use gains the most energy. Tabular reasoning sees the largest accuracy gain. Embodied control gives up 4.5 percentage points of energy share and still gains 3.7 points in accuracy. Mathematics and medicine decline slightly.</p>
+            <p class="note en">The main language result of 68.62% uses s<sub>c</sub> ≈ 1.25.</p>
+            <p class="note zh">主表中 68.62% 的语言平均准确率对应 s<sub>c</sub> ≈ 1.25。</p>
+          </div>
+          <figure class="shift-figure" aria-labelledby="change-title">
+            <div class="control-row">
+              <h3 id="change-title" data-zh="从 TSV 到 DESA">From TSV to DESA</h3>
+              <a class="text-action" href="DESA.pdf#page=10" target="_blank" rel="noopener"><span data-zh="图 4">Figure 4</span><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+            </div>
+            <div class="shift-row shift-head"><span data-zh="领域">Domain</span><span data-zh="能量份额变化（百分点）">Energy share change (pp)</span><span data-zh="准确率（%）">Accuracy (%)</span></div>
+            <div id="shift-rows"></div>
+            <figcaption data-zh="每一行都是同一缩放系数下两种方法的实测对照。能量份额与准确率均按图 4 所示精度报告。">Each row compares the two merges at the same scale. Share changes and accuracy use the rounding in Figure 4.</figcaption>
+          </figure>
+        </div>
+        <div class="more">
+          <details>
+            <summary><span data-zh="为什么要给具身控制设置保留下限？">Why protect the embodied expert?</span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <div class="detail-body">
+              <p data-zh="提高 β 时，若没有保留下限，具身控制的准确率会急剧下降。设置下限后，准确率保持在较窄的区间。语言模型验证集上，β = 0.25 时具身控制保留了原有份额的 88%，准确率为 94.50%。因此，我们在更高 β 下将这个比例设为下限。">Without a floor, embodied accuracy falls sharply at higher β. With a floor, accuracy stays in a narrow range. In the language validation sweep, β = 0.25 retained 88% of the expert’s TSV share at 94.50% accuracy. We used that ratio as the floor for stronger equalization.</p>
+              <figure class="sweep">
+                <div>
+                  <img src="assets/fig2a.png" loading="lazy" width="844" height="612" alt="Average accuracy with and without an embodied floor as β increases." data-alt-zh="图 2a，随 β 增大，有保留下限与无保留下限时的平均准确率。">
+                  <img src="assets/fig2b.png" loading="lazy" width="844" height="612" alt="The floor stabilizes embodied accuracy as β increases." data-alt-zh="图 2b，随着 β 增大，保留下限稳定了具身控制的准确率。">
+                  <img src="assets/fig2c.png" loading="lazy" width="844" height="612" alt="Average accuracy rises and then levels off as the floor increases at β = 1.5." data-alt-zh="图 2c，在 β = 1.5 时，随着保留下限增大，平均准确率先升高后趋于平稳。">
+                </div>
+                <figcaption><a href="DESA.pdf#page=8" target="_blank" rel="noopener" data-zh="原文图 2">Figure 2</a> · <span data-zh="左图和中图比较有无保留下限时的表现。右图固定 β = 1.5，改变具身控制的保留下限。">The first two panels vary β with and without a floor. The third varies the embodied floor at β = 1.5.</span></figcaption>
+              </figure>
+            </div>
+          </details>
+          <details>
+            <summary><span data-zh="均分能量是否足够？">Is an equal split enough?</span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <div class="detail-body">
+              <p data-zh="在相同的共享谱基上，TSV 的语言模型平均准确率为 66.57%。均分能量后升至 67.21%，采用更强的均衡并加上保留下限后升至 68.62%。在参数扫描中，同一专家的交付份额变化和恢复率变化呈强正相关，Spearman ρ = 0.915。">In the same spectral frame, mean language accuracy rises from 66.57% with TSV to 67.21% with uniform allocation and 68.62% with floor-constrained DESA. Across the sweeps, changes in delivered share and recovery track one another within experts (Spearman ρ = 0.915).</p>
+              <a class="text-action" href="DESA.pdf#page=9" target="_blank" rel="noopener"><span data-zh="表 4 与图 3">Table 4 and Figure 3</span><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+            </div>
+          </details>
+          <details>
+            <summary><span data-zh="去掉最后一次归一化会怎样？">What happens without final renormalization?</span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <div class="detail-body">
+              <p data-zh="在这组语言模型消融中，去掉最后一次归一化后，合并更新的 Frobenius 范数从 4.88 增至 180.63，约为原来的 37 倍。平均准确率从 68.62% 降至 4.08%。归一化可在保持各专家份额不变的同时恢复更新的整体尺度。">Removing the final normalization increases the Frobenius norm of the merged update from 4.88 to 180.63, a 37-fold change in this language ablation. Average accuracy drops from 68.62% to 4.08%. Renormalization restores the update magnitude while preserving the shares.</p>
+              <a class="text-action" href="DESA.pdf#page=10" target="_blank" rel="noopener"><span data-zh="表 5">Table 5</span><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+            </div>
+          </details>
+          <details>
+            <summary><span data-zh="这些结论适用于哪些设置？">Where has DESA been tested?</span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <div class="detail-body">
+              <p data-zh="两组实验中，同组专家均从同一个基座模型出发。语言组有五位专家，视觉语言组有四位专家。合并本身无需训练，保留下限则根据留出的验证集选择。更大、来源更多样的专家池以及自动选择各层下限仍有待研究。">The experiments use five language experts and four vision-language experts. Experts within each pool start from the same base. Merging requires no training, and the floor is chosen on held-out validation data. Larger and more heterogeneous pools and automatic layer-specific floors remain open questions.</p>
+              <a class="text-action" href="DESA.pdf#page=30" target="_blank" rel="noopener"><span data-zh="附录 D">Appendix D</span><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="citation" class="band" aria-labelledby="citation-title">
+      <div class="wrap citation-layout">
+        <div>
+          <div class="eyebrow" data-zh="引用">Citation</div>
+          <h2 id="citation-title" data-zh="引用 DESA">Cite DESA</h2>
+          <div class="citation-links">
+            <a class="text-action" href="DESA.pdf" download="DESA.pdf"><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg><span data-zh="下载论文 PDF">Download PDF</span></a>
+            <a class="text-action" href="DESA.bib" download="DESA.bib"><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg><span data-zh="下载 .bib">Download .bib</span></a>
+            <a class="text-action" href="https://github.com/bjzhb666/DESA#models-and-evaluation"><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg><span data-zh="模型与评测">Models and evaluation</span></a>
+          </div>
+        </div>
+        <div class="bib">
+          <div class="control-row">
+            <h3>BibTeX</h3>
+            <button type="button" class="btn btn-line btn-small" id="copy-bib"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span aria-live="polite" data-zh="复制">Copy</span></button>
+          </div>
+          <pre><code id="bib-entry">@inproceedings{zhao2027desa,
+  title     = {{DESA}: Delivered-Energy Spectral Allocation for Merging Reinforced Experts},
+  author    = {Hongbo Zhao and Fanhu Zeng and Mingkun Yang and Fei Zhu and
+               Zhibo Yang and Shuai Bai and Gaofeng Meng and Zhaoxiang Zhang},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2027}
+}
+</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap foot-layout">
+      <a class="brand" href="#overview"><img src="assets/mark.svg" alt="" width="39" height="34">DESA</a>
+      <span>ICLR 2027</span>
+      <a class="text-action" href="#overview"><span data-zh="回到顶部">Back to top</span><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a>
+    </div>
+  </footer>
+  <dialog id="abstract-modal" aria-labelledby="modal-heading">
+    <div class="dialog-inner">
+      <div class="control-row">
+        <h2 id="modal-heading" data-zh="论文摘要">Abstract</h2>
+        <button type="button" class="dismiss" aria-label="Close" data-aria-zh="关闭" autofocus><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+      <div class="en">
+        <p>Model merging provides a practical way to combine multiple experts into a single model without retraining or increasing inference cost. However, existing merging methods are largely developed for supervised fine-tuning and do not account for the distinctive structure of reinforcement learning with verifiable rewards (RLVR) updates.</p>
+        <p>We show that RLVR task vectors exhibit two properties that are especially important for merging: (i) apparent sparsity under low-precision representation, and (ii) substantial heterogeneity in update energy across experts. These properties make sparsification-based heuristics unreliable and cause existing spectral methods to impose an uneven, supply-determined allocation of delivered energy, which strongly affects axis-wise recovery after merging.</p>
+        <p>Motivated by this observation, we propose DESA (Delivered-Energy Spectral Allocation), a spectral merging method that explicitly reallocates expert-level delivered energy while preserving a shared spectral frame. DESA introduces controlled budget equalization across experts together with retention floors that prevent under-allocation to experts whose capabilities are sensitive to reduced budget.</p>
+        <p>Across both language and vision-language RLVR expert pools, DESA consistently outperforms strong baselines in average accuracy and recovery. Our results identify explicit delivered-energy allocation as a key ingredient for merging RL-trained experts.</p>
+      </div>
+      <div class="zh">
+        <p>模型合并可以将多位专家整合成一个模型，无需重新训练，也不会增加推理成本。现有合并方法大多针对监督微调设计，未充分考虑可验证奖励强化学习（RLVR）所产生的参数更新具有怎样的独特结构。</p>
+        <p>我们发现，RLVR 任务向量有两个对合并尤为重要的特性。一是低精度表示下的表观稀疏性，二是不同专家的更新能量差异很大。这使得基于稀疏化的启发式规则变得不可靠，也使现有谱方法按照各专家保留下来的能量分配预算，造成交付能量分配不均，进而显著影响合并后各领域的能力恢复程度。</p>
+        <p>基于这一观察，我们提出交付能量谱分配方法（DESA）。它保留共享谱基，显式调整每位专家实际贡献给合并更新的能量。DESA 可控地均衡各专家的能量预算，同时为对预算削减敏感的专家设置保留下限，避免分配不足。</p>
+        <p>在语言和视觉语言两组 RLVR 专家池中，DESA 的平均准确率和平均恢复率都超过了有竞争力的基线。这些结果表明，显式分配交付能量是合并强化学习专家的关键。</p>
+      </div>
+      <a class="text-action" href="DESA.pdf" target="_blank" rel="noopener"><span data-zh="阅读英文原文">Read the paper</span><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+    </div>
+  </dialog>
+  <script src="results.js"></script>
+  <script src="allocation.js"></script>
+  <script src="spectrum.js"></script>
+  <script src="table.js"></script>
+  <script src="site.js"></script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+# MergeKit's group-kernel API at the revision targeted by this release.
+mergekit @ git+https://github.com/arcee-ai/mergekit.git@add55c029182bbbc6f45b8867eee160ff0195bfe
+PyYAML>=6.0

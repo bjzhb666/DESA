@@ -1,0 +1,21 @@
+# Five-expert language model from Zhao et al., DESA (ICLR 2027), Table 2.
+# Preserve the original order, checkpoint revisions, and full-precision settings.
+base_model: Qwen/Qwen2.5-7B-Instruct@a09a35458c702b33eeacc393d103063234e8bc28
+models:
+  - model: emrecanacikgoz/Qwen2.5-7B-Instruct-ToolRL-grpo-cold@9302d4a30879dea4da6781f55bcea76a7bf799ce
+    parameters: {weight: 1.0, floor: 0.0}
+  - model: Table-R1/Table-R1-Zero-7B@b3725a31c48f2c7fec3178b5276126981b807542
+    parameters: {weight: 1.0, floor: 0.0}
+  - model: langfeng01/GiGPO-Qwen2.5-7B-Instruct-ALFWorld@895c9fe1db239ae6140ffec7801a51e157292f83
+    parameters: {weight: 1.0, floor: 0.8859114401536364}
+  - model: z-hb/Math-DAPO17k-GRPO-s400
+    parameters: {weight: 1.0, floor: 0.0}
+  - model: che111/AlphaMed-7B-instruct-rl@008d7837ae9110b64a31cbc425b1363dbb27eb5e
+    parameters: {weight: 1.0, floor: 0.0}
+merge_method: desa
+parameters:
+  beta: 1.5
+  gate_p: 0.0
+  scaling_coefficient: 1.2477389565936416
+  energy_preserve: true
+dtype: bfloat16
