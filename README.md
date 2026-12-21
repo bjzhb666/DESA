@@ -1,4 +1,4 @@
-# DESA
+# DESA: Delivered-Energy Spectral Allocation for Merging Reinforced Experts (ICLR 2027)
 
 **Delivered-Energy Spectral Allocation for Merging Reinforced Experts**
 
