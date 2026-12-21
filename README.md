@@ -2,7 +2,7 @@
 
 **Accepted at ICLR 2027** · 本文已被 ICLR 2027 录用 · [CC BY-NC-SA 4.0](LICENSE)
 
-[Project page · 中文 / English](https://bjzhb666.github.io/DESA/) · [Paper](docs/DESA.pdf) · [BibTeX](docs/DESA.bib) · [Expert models](#expert-models) · [Merge recipe](desa.yml) · [Evaluation](#evaluate-a-checkpoint)
+[Project page · 中文 / English](https://bjzhb666.github.io/DESA/) · [Paper](docs/DESA.pdf) · [BibTeX](docs/DESA.bib) · [Downloads](#models-and-evaluation) · [Expert models](#expert-models) · [Merge recipe](desa.yml) · [Evaluation](#evaluate-a-checkpoint)
 
 Hongbo Zhao<sup>∗</sup>, Fanhu Zeng<sup>∗</sup>, Mingkun Yang<sup>∗</sup>, Fei Zhu, Zhibo Yang<sup>†</sup>, Shuai Bai, Gaofeng Meng, Zhaoxiang Zhang<sup>†</sup>
 
@@ -10,33 +10,18 @@ Hongbo Zhao<sup>∗</sup>, Fanhu Zeng<sup>∗</sup>, Mingkun Yang<sup>∗</sup>,
 
 DESA combines experts trained with verifiable rewards into a single model. Some experts produce much larger parameter updates than others. DESA adjusts how much energy each expert contributes in a shared spectral frame, while reserving a minimum share for capabilities that are sensitive to this adjustment. The merge requires no additional training.
 
-In the language experiment, merging five Qwen2.5-7B-Instruct experts raises mean accuracy from **43.17% to 68.62%**. The merged model recovers **82.29%** of the specialists' gains on average.
+Across five text tasks, DESA-7B raises mean accuracy from **43.17%** for Qwen2.5-7B-Instruct to **68.62%**. The merged model recovers **82.29%** of the specialists' gains on average.
 
 ## Models and evaluation
 
-| Release | Contents | Hugging Face | ModelScope |
-| --- | --- | --- | --- |
-| **DESA-7B** | Five-expert text checkpoint from Table 2, BF16 | [Model](https://huggingface.co/z-hb/DESA-7B) | [模型](https://modelscope.cn/models/zhaohongbo/DESA-7B) |
-| **Math-DAPO17k-GRPO-s400** | Math expert at step 400, BF16 | [Model](https://huggingface.co/z-hb/Math-DAPO17k-GRPO-s400) | [模型](https://modelscope.cn/models/zhaohongbo/Math-DAPO17k-GRPO-s400) |
-| **DESA-Eval** | Five text tasks, evaluation scripts, benchmark inputs and scores | [Dataset](https://huggingface.co/datasets/z-hb/DESA-Eval) | [评测集](https://modelscope.cn/datasets/zhaohongbo/DESA-Eval) |
+| Resource | Contents | Download |
+| --- | --- | --- |
+| [**DESA-7B**](#try-desa-7b) | Merged BF16 model for all five text tasks | [Hugging Face](https://huggingface.co/z-hb/DESA-7B) · [ModelScope](https://modelscope.cn/models/zhaohongbo/DESA-7B) |
+| [**DESA-Eval**](#evaluate-a-checkpoint) | Evaluation scripts, benchmark inputs and scores for Table 2 | [Hugging Face](https://huggingface.co/datasets/z-hb/DESA-Eval) · [ModelScope](https://modelscope.cn/datasets/zhaohongbo/DESA-Eval) |
 
-## Expert models
+### Try DESA-7B
 
-All five language experts share the [Qwen2.5-7B-Instruct](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct) base ([revision `a09a3545`](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/tree/a09a35458c702b33eeacc393d103063234e8bc28)). We trained the math expert on [DAPO-Math-17k](https://huggingface.co/datasets/BytedTsinghua-SIA/DAPO-Math-17k) and used the four other checkpoints as released by their authors. The rows follow the input order in [desa.yml](desa.yml). Table 7 of the [paper](docs/DESA.pdf) describes each expert's training objective.
-
-| Domain | Expert | Hugging Face checkpoint | Revision |
-| --- | --- | --- | --- |
-| Tool use | ToolRL | [emrecanacikgoz/Qwen2.5-7B-Instruct-ToolRL-grpo-cold](https://huggingface.co/emrecanacikgoz/Qwen2.5-7B-Instruct-ToolRL-grpo-cold) | [`9302d4a3`](https://huggingface.co/emrecanacikgoz/Qwen2.5-7B-Instruct-ToolRL-grpo-cold/tree/9302d4a30879dea4da6781f55bcea76a7bf799ce) |
-| Table reasoning | Table-R1 | [Table-R1/Table-R1-Zero-7B](https://huggingface.co/Table-R1/Table-R1-Zero-7B) | [`b3725a31`](https://huggingface.co/Table-R1/Table-R1-Zero-7B/tree/b3725a31c48f2c7fec3178b5276126981b807542) |
-| Embodied control | GiGPO | [langfeng01/GiGPO-Qwen2.5-7B-Instruct-ALFWorld](https://huggingface.co/langfeng01/GiGPO-Qwen2.5-7B-Instruct-ALFWorld) | [`895c9fe1`](https://huggingface.co/langfeng01/GiGPO-Qwen2.5-7B-Instruct-ALFWorld/tree/895c9fe1db239ae6140ffec7801a51e157292f83) |
-| Math | GRPO, step 400 (ours) | [z-hb/Math-DAPO17k-GRPO-s400](https://huggingface.co/z-hb/Math-DAPO17k-GRPO-s400) | [`34c8668e`](https://huggingface.co/z-hb/Math-DAPO17k-GRPO-s400/tree/34c8668e0c88125d114057f68757904d2f3f1665) |
-| Medical QA | AlphaMed | [che111/AlphaMed-7B-instruct-rl](https://huggingface.co/che111/AlphaMed-7B-instruct-rl) | [`008d7837`](https://huggingface.co/che111/AlphaMed-7B-instruct-rl/tree/008d7837ae9110b64a31cbc425b1363dbb27eb5e) |
-
-The separate vision-language experiment in Table 3 starts from **OneThinker-SFT** ([Hugging Face](https://huggingface.co/OneThink/OneThinker-SFT-Qwen3-8B) · [ModelScope](https://modelscope.cn/models/OneThink/OneThinker-SFT-Qwen3-8B)). We trained four GRPO experts for spatial reasoning, video object localization, temporal grounding and multimodal math. This release covers the five language experts above.
-
-## Try DESA-7B
-
-The two checkpoints we release each contain four Safetensors shards and a tokenizer. Install PyTorch, `transformers==4.57.6` and `accelerate` in a Python environment.
+You can run DESA-7B directly with its bundled tokenizer. Install PyTorch, `transformers==4.57.6` and `accelerate`. To build the model yourself, start with the [five expert checkpoints](#expert-models).
 
 ```python
 from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -51,7 +36,21 @@ output = model.generate(**inputs, max_new_tokens=256, do_sample=False)
 print(tokenizer.decode(output[0, inputs.input_ids.shape[1]:], skip_special_tokens=True))
 ```
 
-## Merge the five experts
+## Expert models
+
+DESA-7B merges five experts trained from the same [Qwen2.5-7B-Instruct](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct) base ([revision `a09a3545`](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/tree/a09a35458c702b33eeacc393d103063234e8bc28)). The table follows the input order in [desa.yml](desa.yml).
+
+| Domain | Expert checkpoint | Download | HF revision |
+| --- | --- | --- | --- |
+| Tool use | ToolRL-grpo-cold | [Hugging Face](https://huggingface.co/emrecanacikgoz/Qwen2.5-7B-Instruct-ToolRL-grpo-cold) | [`9302d4a3`](https://huggingface.co/emrecanacikgoz/Qwen2.5-7B-Instruct-ToolRL-grpo-cold/tree/9302d4a30879dea4da6781f55bcea76a7bf799ce) |
+| Table reasoning | Table-R1-Zero-7B | [Hugging Face](https://huggingface.co/Table-R1/Table-R1-Zero-7B) | [`b3725a31`](https://huggingface.co/Table-R1/Table-R1-Zero-7B/tree/b3725a31c48f2c7fec3178b5276126981b807542) |
+| Embodied control | GiGPO-ALFWorld | [Hugging Face](https://huggingface.co/langfeng01/GiGPO-Qwen2.5-7B-Instruct-ALFWorld) | [`895c9fe1`](https://huggingface.co/langfeng01/GiGPO-Qwen2.5-7B-Instruct-ALFWorld/tree/895c9fe1db239ae6140ffec7801a51e157292f83) |
+| Math | Math-DAPO17k-GRPO-s400 (ours) | [Hugging Face](https://huggingface.co/z-hb/Math-DAPO17k-GRPO-s400) · [ModelScope](https://modelscope.cn/models/zhaohongbo/Math-DAPO17k-GRPO-s400) | [`34c8668e`](https://huggingface.co/z-hb/Math-DAPO17k-GRPO-s400/tree/34c8668e0c88125d114057f68757904d2f3f1665) |
+| Medical QA | AlphaMed-7B-instruct-rl | [Hugging Face](https://huggingface.co/che111/AlphaMed-7B-instruct-rl) | [`008d7837`](https://huggingface.co/che111/AlphaMed-7B-instruct-rl/tree/008d7837ae9110b64a31cbc425b1363dbb27eb5e) |
+
+We trained the math expert with GRPO on [DAPO-Math-17k](https://huggingface.co/datasets/BytedTsinghua-SIA/DAPO-Math-17k) and used the checkpoint at step 400. The other four experts come directly from their authors. Table 7 of the [paper](docs/DESA.pdf) describes each training objective.
+
+### Merge the five experts
 
 The [implementation](desa.py) registers a merge method with [MergeKit](https://github.com/arcee-ai/mergekit). Use a separate environment with Git, Python 3.10 or later, and a CUDA-compatible build of PyTorch. The two tests use tiny tensors on CPU and require no model downloads.
 
@@ -64,7 +63,7 @@ python -m pip install -r requirements.txt
 python -m unittest -v test_desa
 ```
 
-[desa.yml](desa.yml) lists the base model and five experts in merge order. MergeKit downloads them from the Hub. To work offline, replace each repository reference, including its revision, with a local checkpoint directory.
+MergeKit downloads the base model and five experts from Hugging Face. To work offline, replace each repository reference in [desa.yml](desa.yml), including its revision, with a local checkpoint directory.
 
 ```bash
 PYTHONHASHSEED=0 python run_desa.py desa.yml ./merged-desa \
@@ -77,7 +76,7 @@ The original experiment used a modified MergeKit 0.1.4 and Transformers 4.57.6. 
 
 ## Evaluate a checkpoint
 
-Download `DESA-Eval.zip` from either dataset repository above. The package includes all five scoring pipelines, two CSV files and a checksum manifest. The following commands prepare the exact benchmark inputs and preview the evaluation jobs without running inference.
+Download `DESA-Eval.zip` using the [DESA-Eval links](#models-and-evaluation). The package includes all five scoring pipelines, two CSV files and a checksum manifest. The following commands prepare the exact benchmark inputs and preview the evaluation jobs without running inference.
 
 ```bash
 unzip DESA-Eval.zip
@@ -98,6 +97,8 @@ python 03_eval/recheck_desa.py --model "$MODEL" --base "$MODEL" --run ./new-resu
 
 ## Reported results
 
+Table 2 of the [paper](docs/DESA.pdf) reports accuracy (%) for each task. The [interactive results](https://bjzhb666.github.io/DESA/#results) also show how DESA compares with other merging methods.
+
 | Language task | Base | Specialist | DESA-7B | Recovery |
 | --- | ---: | ---: | ---: | ---: |
 | Table reasoning | 63.37 | 78.18 | 74.44 | 74.74% |
@@ -108,8 +109,6 @@ python 03_eval/recheck_desa.py --model "$MODEL" --base "$MODEL" --run ./new-resu
 | **Mean** | **43.17** | **71.05** | **68.62** | **82.29%** |
 
 Each row uses the specialist for that domain. Recovery is the fraction of that expert's gain over the base retained by DESA. We compute it separately for each domain, then average the five ratios.
-
-The separate vision-language experiment in Table 3 reports 57.34% mean accuracy and 114.70% mean recovery. The [interactive results](https://bjzhb666.github.io/DESA/#results) cover both pools. The checkpoints and evaluation package here cover the text experiment.
 
 ## Citation
 
