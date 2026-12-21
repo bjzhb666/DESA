@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: LGPL-3.0-only
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
 
 """Run with python -m unittest -v test_desa. No checkpoints or GPU needed."""
 

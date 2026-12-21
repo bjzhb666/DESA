@@ -2,7 +2,7 @@
 
 **Delivered-Energy Spectral Allocation for Merging Reinforced Experts**
 
-**Accepted at ICLR 2027** · 本文已被 ICLR 2027 录用
+**Accepted at ICLR 2027** · 本文已被 ICLR 2027 录用 · [CC BY-NC-SA 4.0](LICENSE)
 
 [Project page · 中文 / English](https://bjzhb666.github.io/DESA/) · [Paper](docs/DESA.pdf) · [BibTeX](docs/DESA.bib) · [Merge recipe](desa.yml) · [Evaluation](#evaluate-a-checkpoint)
 
@@ -109,4 +109,8 @@ The separate vision-language experiment in Table 3 reports 57.34% mean accuracy 
 }
 ```
 
-The DESA implementation uses [LGPL-3.0-only](LICENSE). See [notices and sources](NOTICES.md) for MergeKit, model checkpoints, evaluation data and fonts.
+## License
+
+The authors release their original DESA materials under [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)](https://creativecommons.org/licenses/by-nc-sa/4.0/). Credit the authors, link to the license, and indicate changes. Use the material only for noncommercial purposes and share adaptations under the same terms.
+
+This covers the authors' original project materials, merge recipe, evaluation results and contributions to the released checkpoints. The imported MergeKit method in [desa.py](desa.py) retains [LGPL-3.0-only](licenses/LGPL-3.0-only.txt). Third-party software, pretrained models, benchmark inputs and fonts retain their own terms. See [notices and sources](NOTICES.md).

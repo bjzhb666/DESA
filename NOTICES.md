@@ -1,14 +1,18 @@
 # Notices and sources
 
+## DESA materials
+
+The authors license their original DESA materials under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The [full license](LICENSE) applies to rights the authors hold in this release. Cite Hongbo Zhao et al., *DESA: Delivered-Energy Spectral Allocation for Merging Reinforced Experts*, ICLR 2027, and [link to the project](https://bjzhb666.github.io/DESA/). The items below retain their upstream notices and terms.
+
 ## Implementation and project page
 
-The DESA merge method integrates with [MergeKit](https://github.com/arcee-ai/mergekit/tree/add55c029182bbbc6f45b8867eee160ff0195bfe). The implementation retains its original copyright notice and LGPL-3.0-only license. See [LICENSE](LICENSE) and the accompanying [GNU GPL v3](COPYING). The example adapts the experiment's checkpoint paths for the public model repositories.
+The imported method in [desa.py](desa.py) integrates with [MergeKit](https://github.com/arcee-ai/mergekit/tree/add55c029182bbbc6f45b8867eee160ff0195bfe). This file retains its original copyright notice and [LGPL-3.0-only license](licenses/LGPL-3.0-only.txt), with the accompanying [GNU GPL v3](licenses/GPL-3.0.txt). The example adapts the experiment's checkpoint paths for the public model repositories.
 
 The paper and figures are by the authors of DESA. The site includes [DM Sans](docs/assets/dmsans-OFL.txt) and [Newsreader](docs/assets/newsreader-OFL.txt) under the SIL Open Font License.
 
 ## Checkpoints
 
-The math expert fine-tunes Qwen2.5-7B-Instruct with GRPO on [DAPO-Math-17k](https://huggingface.co/datasets/BytedTsinghua-SIA/DAPO-Math-17k). DESA-7B modifies the same base by merging five experts. Each repository includes a copy of the base model's license in `LICENSE-QWEN`. The following references document the upstream terms. The code license above applies to the implementation only.
+The math expert fine-tunes Qwen2.5-7B-Instruct with GRPO on [DAPO-Math-17k](https://huggingface.co/datasets/BytedTsinghua-SIA/DAPO-Math-17k). DESA-7B modifies the same base by merging five experts. CC BY-NC-SA 4.0 covers the authors' contributions to the checkpoints. Each repository includes a copy of the base model's license in `LICENSE-QWEN`.
 
 | Component | Upstream terms |
 | --- | --- |

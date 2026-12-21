@@ -268,6 +268,8 @@ sub,sup {line-height:0}
 .bib pre {margin-top:18px;font:13.5px/1.78 var(--mono);color:#384767;tab-size:2;white-space:pre-wrap;overflow-wrap:anywhere}
 .bib code {font:inherit}
 footer {border-top:1px solid var(--line)}
+.project-license {font-size:13px;line-height:1.5;text-align:center;color:var(--accent-deep)}
+.project-license:hover {text-decoration:underline}
 .foot-layout {padding-block:28px}
 .foot-layout .brand {font-size:20px;letter-spacing:-.8px;gap:9px}
 .foot-layout .brand img {width:32px}

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: LGPL-3.0-only
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
 
 """Register DESA with MergeKit for one mergekit-yaml invocation."""
 
