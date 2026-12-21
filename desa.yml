@@ -7,7 +7,7 @@ models:
   - model: Table-R1/Table-R1-Zero-7B@b3725a31c48f2c7fec3178b5276126981b807542
     parameters: {weight: 1.0, floor: 0.0}
   - model: langfeng01/GiGPO-Qwen2.5-7B-Instruct-ALFWorld@895c9fe1db239ae6140ffec7801a51e157292f83
-    parameters: {weight: 1.0, floor: 0.8859114401536364}
+    parameters: {weight: 1.0, floor: 0.88}
   - model: z-hb/Math-DAPO17k-GRPO-s400
     parameters: {weight: 1.0, floor: 0.0}
   - model: che111/AlphaMed-7B-instruct-rl@008d7837ae9110b64a31cbc425b1363dbb27eb5e
@@ -16,6 +16,6 @@ merge_method: desa
 parameters:
   beta: 1.5
   gate_p: 0.0
-  scaling_coefficient: 1.2477389565936416
+  scaling_coefficient: 1.25
   energy_preserve: true
 dtype: bfloat16
