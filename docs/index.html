@@ -187,8 +187,8 @@
               <h3 data-zh="从份额到权重">From shares to weights</h3>
               <p data-zh="恢复总范数后，每位专家保留的奇异值整体乘以下式中的系数。全局缩放系数独立控制合并更新的强度。">After norm restoration, the net multiplier on each retained singular value from expert i is the square root of its share ratio. The global coefficient controls the final update strength.</p>
               <p class="math-line"><span>√(p<sub>i</sub> / α<sub>i</sub>)</span><span>θ<sub>merge</sub> = θ<sub>0</sub> + s<sub>c</sub> Δ<sub>DESA</sub></span></p>
-              <p class="en">The paper reports β = 1.5, s<sub>c</sub> = 1.25 and φ<sub>emb</sub> = 0.88 for embodied control. All other floors were zero. The <a href="https://github.com/bjzhb666/DESA/blob/main/desa.yml"><u>merge recipe</u></a> gives the precise checkpoint values. For an m × n weight matrix with N experts, each expert retains k = ⌊min(m, n) / N⌋ directions.</p>
-              <p class="zh">论文中语言模型的参数记为 β = 1.5、s<sub>c</sub> = 1.25、具身控制 φ<sub>emb</sub> = 0.88，其他专家的保留下限均为 0。定版权重对应的精确参数见<a href="https://github.com/bjzhb666/DESA/blob/main/desa.yml"><u>合并配置</u></a>。对于 m × n 的权重矩阵和 N 位专家，每位专家保留 k = ⌊min(m, n) / N⌋ 个方向。</p>
+              <p class="en">The <a href="https://github.com/bjzhb666/DESA/blob/main/desa.yml"><u>paper recipe</u></a> uses β = 1.5, s<sub>c</sub> = 1.25 and φ<sub>emb</sub> = 0.88 for embodied control. All other floors are zero. The <a href="https://huggingface.co/z-hb/DESA-7B/blob/main/mergekit_config.yml"><u>checkpoint configuration</u></a> records the full-precision values. For an m × n weight matrix with N experts, each expert retains k = ⌊min(m, n) / N⌋ directions.</p>
+              <p class="zh"><a href="https://github.com/bjzhb666/DESA/blob/main/desa.yml"><u>论文配置</u></a>使用 β = 1.5、s<sub>c</sub> = 1.25、具身控制 φ<sub>emb</sub> = 0.88，其他专家的保留下限均为 0。定版权重对应的精确参数见<a href="https://huggingface.co/z-hb/DESA-7B/blob/main/mergekit_config.yml"><u>模型合并配置</u></a>。对于 m × n 的权重矩阵和 N 位专家，每位专家保留 k = ⌊min(m, n) / N⌋ 个方向。</p>
               <a class="text-action" href="DESA.pdf#page=25" target="_blank" rel="noopener"><span data-zh="附录 B.4">Appendix B.4</span><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
             </div>
           </div>
@@ -322,6 +322,7 @@
             <a class="text-action" href="DESA.pdf" download="DESA.pdf"><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg><span data-zh="下载论文 PDF">Download PDF</span></a>
             <a class="text-action" href="DESA.bib" download="DESA.bib"><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg><span data-zh="下载 .bib">Download .bib</span></a>
             <a class="text-action" href="https://github.com/bjzhb666/DESA#models-and-evaluation"><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg><span data-zh="模型与评测">Models and evaluation</span></a>
+            <a class="text-action" href="https://github.com/bjzhb666/DESA#expert-models"><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg><span data-zh="专家模型">Expert models</span></a>
           </div>
         </div>
         <div class="bib">

@@ -1,5 +1,5 @@
 # Five-expert language model from Zhao et al., DESA (ICLR 2027), Table 2.
-# Preserve the original order, checkpoint revisions, and full-precision settings.
+# Paper settings. The DESA-7B model repository includes the saved mergekit_config.yml.
 base_model: Qwen/Qwen2.5-7B-Instruct@a09a35458c702b33eeacc393d103063234e8bc28
 models:
   - model: emrecanacikgoz/Qwen2.5-7B-Instruct-ToolRL-grpo-cold@9302d4a30879dea4da6781f55bcea76a7bf799ce

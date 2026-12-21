@@ -1,10 +1,8 @@
 # DESA: Delivered-Energy Spectral Allocation for Merging Reinforced Experts (ICLR 2027)
 
-**Delivered-Energy Spectral Allocation for Merging Reinforced Experts**
-
 **Accepted at ICLR 2027** · 本文已被 ICLR 2027 录用 · [CC BY-NC-SA 4.0](LICENSE)
 
-[Project page · 中文 / English](https://bjzhb666.github.io/DESA/) · [Paper](docs/DESA.pdf) · [BibTeX](docs/DESA.bib) · [Merge recipe](desa.yml) · [Evaluation](#evaluate-a-checkpoint)
+[Project page · 中文 / English](https://bjzhb666.github.io/DESA/) · [Paper](docs/DESA.pdf) · [BibTeX](docs/DESA.bib) · [Expert models](#expert-models) · [Merge recipe](desa.yml) · [Evaluation](#evaluate-a-checkpoint)
 
 Hongbo Zhao<sup>∗</sup>, Fanhu Zeng<sup>∗</sup>, Mingkun Yang<sup>∗</sup>, Fei Zhu, Zhibo Yang<sup>†</sup>, Shuai Bai, Gaofeng Meng, Zhaoxiang Zhang<sup>†</sup>
 
@@ -22,7 +20,23 @@ In the language experiment, merging five Qwen2.5-7B-Instruct experts raises mean
 | **Math-DAPO17k-GRPO-s400** | Math expert at step 400, BF16 | [Model](https://huggingface.co/z-hb/Math-DAPO17k-GRPO-s400) | [模型](https://modelscope.cn/models/zhaohongbo/Math-DAPO17k-GRPO-s400) |
 | **DESA-Eval** | Five text tasks, evaluation scripts, benchmark inputs and scores | [Dataset](https://huggingface.co/datasets/z-hb/DESA-Eval) | [评测集](https://modelscope.cn/datasets/zhaohongbo/DESA-Eval) |
 
-Each checkpoint contains four Safetensors shards and its tokenizer. To try DESA-7B directly, install PyTorch, `transformers==4.57.6` and `accelerate` in a Python environment.
+## Expert models
+
+All five language experts share the [Qwen2.5-7B-Instruct](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct) base ([revision `a09a3545`](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/tree/a09a35458c702b33eeacc393d103063234e8bc28)). We trained the math expert on [DAPO-Math-17k](https://huggingface.co/datasets/BytedTsinghua-SIA/DAPO-Math-17k) and used the four other checkpoints as released by their authors. The rows follow the input order in [desa.yml](desa.yml). Table 7 of the [paper](docs/DESA.pdf) describes each expert's training objective.
+
+| Domain | Expert | Hugging Face checkpoint | Revision |
+| --- | --- | --- | --- |
+| Tool use | ToolRL | [emrecanacikgoz/Qwen2.5-7B-Instruct-ToolRL-grpo-cold](https://huggingface.co/emrecanacikgoz/Qwen2.5-7B-Instruct-ToolRL-grpo-cold) | [`9302d4a3`](https://huggingface.co/emrecanacikgoz/Qwen2.5-7B-Instruct-ToolRL-grpo-cold/tree/9302d4a30879dea4da6781f55bcea76a7bf799ce) |
+| Table reasoning | Table-R1 | [Table-R1/Table-R1-Zero-7B](https://huggingface.co/Table-R1/Table-R1-Zero-7B) | [`b3725a31`](https://huggingface.co/Table-R1/Table-R1-Zero-7B/tree/b3725a31c48f2c7fec3178b5276126981b807542) |
+| Embodied control | GiGPO | [langfeng01/GiGPO-Qwen2.5-7B-Instruct-ALFWorld](https://huggingface.co/langfeng01/GiGPO-Qwen2.5-7B-Instruct-ALFWorld) | [`895c9fe1`](https://huggingface.co/langfeng01/GiGPO-Qwen2.5-7B-Instruct-ALFWorld/tree/895c9fe1db239ae6140ffec7801a51e157292f83) |
+| Math | GRPO, step 400 (ours) | [z-hb/Math-DAPO17k-GRPO-s400](https://huggingface.co/z-hb/Math-DAPO17k-GRPO-s400) | [`34c8668e`](https://huggingface.co/z-hb/Math-DAPO17k-GRPO-s400/tree/34c8668e0c88125d114057f68757904d2f3f1665) |
+| Medical QA | AlphaMed | [che111/AlphaMed-7B-instruct-rl](https://huggingface.co/che111/AlphaMed-7B-instruct-rl) | [`008d7837`](https://huggingface.co/che111/AlphaMed-7B-instruct-rl/tree/008d7837ae9110b64a31cbc425b1363dbb27eb5e) |
+
+The separate vision-language experiment in Table 3 starts from **OneThinker-SFT** ([Hugging Face](https://huggingface.co/OneThink/OneThinker-SFT-Qwen3-8B) · [ModelScope](https://modelscope.cn/models/OneThink/OneThinker-SFT-Qwen3-8B)). We trained four GRPO experts for spatial reasoning, video object localization, temporal grounding and multimodal math. This release covers the five language experts above.
+
+## Try DESA-7B
+
+The two checkpoints we release each contain four Safetensors shards and a tokenizer. Install PyTorch, `transformers==4.57.6` and `accelerate` in a Python environment.
 
 ```python
 from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -57,7 +71,7 @@ PYTHONHASHSEED=0 python run_desa.py desa.yml ./merged-desa \
   --cuda --read-to-gpu --random-seed 1234 --num-threads 8 --out-shard-size 5B -v
 ```
 
-The preset uses equal weights, `beta=1.5`, `gate_p=0`, and energy preservation. Only the GiGPO expert has a retention floor. Its value is `0.8859114401536364`, and the global scale is `1.2477389565936416`. These are the values stored with the evaluated checkpoint. The paper describes the settings as 0.88 and 1.25.
+The preset uses equal weights, `beta=1.5`, `gate_p=0` and energy preservation. The paper and [desa.yml](desa.yml) set the GiGPO retention floor to `0.88` and the global scale to `1.25`. All other floors are zero. For the full-precision values saved with the evaluated checkpoint, use [mergekit_config.yml](https://huggingface.co/z-hb/DESA-7B/blob/main/mergekit_config.yml).
 
 The original experiment used a modified MergeKit 0.1.4 and Transformers 4.57.6. This release ports the method to the [pinned MergeKit 0.1.5 API](https://github.com/arcee-ai/mergekit/tree/add55c029182bbbc6f45b8867eee160ff0195bfe). The implementation retains the original inverse square root convention, `1 / (sqrt(abs(λ)) + 1e-12)`. For a direct comparison with the paper, use the released checkpoint. Numerical results can vary across libraries and hardware. If you serve a fresh merge with an older Transformers version, check that it reads `rope_theta=1000000`.
 
