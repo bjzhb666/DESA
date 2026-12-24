@@ -90,6 +90,7 @@
             </ul>
             <div class="actions">
               <a class="btn btn-solid" href="DESA.pdf" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><span data-zh="阅读论文">Read paper</span><svg class="icon out" aria-hidden="true"><use href="#i-external"/></svg></a>
+              <a class="btn btn-line" href="https://arxiv.org/abs/2612.39741" target="_blank" rel="noopener"><span>arXiv</span><svg class="icon out" aria-hidden="true"><use href="#i-external"/></svg></a>
               <a class="btn btn-line" href="https://github.com/bjzhb666/DESA"><span data-zh="代码">Code</span><svg class="icon out" aria-hidden="true"><use href="#i-external"/></svg></a>
               <a class="btn btn-line" href="#citation"><svg class="icon quote" aria-hidden="true"><use href="#i-cite"/></svg>BibTeX</a>
             </div>
@@ -170,7 +171,7 @@
               </div>
             </div>
             <p class="sim-interpretation" id="allocation-note" aria-live="polite"></p>
-            <figcaption data-zh="这是单个假设张量的演示。舍入前各份额合计为 100%。整模型的实测结果见下方分析。">Illustration for one hypothetical tensor. Shares sum to 100% before rounding. The analysis below reports measurements for the full model.</figcaption>
+            <figcaption data-zh="这是单个假设张量的演示。舍入前各份额合计为 100%。实测对照见下方图 4。">Illustration for one hypothetical tensor. Shares sum to 100% before rounding. See Figure 4 below for the measured comparison.</figcaption>
           </figure>
         </div>
         <details class="equations">
@@ -291,8 +292,11 @@
           <details>
             <summary><span data-zh="均分能量是否足够？">Is an equal split enough?</span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
             <div class="detail-body">
-              <p data-zh="在相同的共享谱基上，TSV 的语言模型平均准确率为 66.57%。均分能量后升至 67.21%，采用更强的均衡并加上保留下限后升至 68.62%。在参数扫描中，同一专家的交付份额变化和恢复率变化呈强正相关，Spearman ρ = 0.915。">In the same spectral frame, mean language accuracy rises from 66.57% with TSV to 67.21% with uniform allocation and 68.62% with floor-constrained DESA. Across the sweeps, changes in delivered share and recovery track one another within experts (Spearman ρ = 0.915).</p>
-              <a class="text-action" href="DESA.pdf#page=9" target="_blank" rel="noopener"><span data-zh="表 4 与图 3">Table 4 and Figure 3</span><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+              <p data-zh="在相同的共享谱基上，TSV 的语言模型平均准确率为 66.57%。均分能量后升至 67.21%，采用更强的均衡并加上保留下限后升至 68.62%。在图 3 的全部 85 个数据点中，相对 TSV 的交付份额变化与恢复率变化呈强正相关（Spearman ρ = +0.917）。具身控制的相关性较弱，这与其在交付份额较高时恢复率接近饱和的现象一致。">In the same spectral frame, mean language accuracy rises from 66.57% with TSV to 67.21% with uniform allocation and 68.62% with floor-constrained DESA. Across all 85 points in Figure 3, changes in delivered share and recovery relative to TSV are strongly correlated (Spearman ρ = +0.917). The weaker correlation for embodied control is consistent with near-saturation at higher delivered shares.</p>
+              <div class="control-row" style="width:fit-content">
+                <a class="text-action" href="DESA.pdf#page=9" target="_blank" rel="noopener"><span data-zh="表 4">Table 4</span><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+                <a class="text-action" href="DESA.pdf#page=10" target="_blank" rel="noopener"><span data-zh="图 3">Figure 3</span><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+              </div>
             </div>
           </details>
           <details>
@@ -360,12 +364,14 @@
         <p>We show that RLVR task vectors exhibit two properties that are especially important for merging: (i) apparent sparsity under low-precision representation, and (ii) substantial heterogeneity in update energy across experts. These properties make sparsification-based heuristics unreliable and cause existing spectral methods to impose an uneven, supply-determined allocation of delivered energy, which strongly affects axis-wise recovery after merging.</p>
         <p>Motivated by this observation, we propose DESA (Delivered-Energy Spectral Allocation), a spectral merging method that explicitly reallocates expert-level delivered energy while preserving a shared spectral frame. DESA introduces controlled budget equalization across experts together with retention floors that prevent under-allocation to experts whose capabilities are sensitive to reduced budget.</p>
         <p>Across both language and vision-language RLVR expert pools, DESA consistently outperforms strong baselines in average accuracy and recovery. Our results identify explicit delivered-energy allocation as a key ingredient for merging RL-trained experts.</p>
+        <p>Code has been released at <a href="https://github.com/bjzhb666/DESA" style="overflow-wrap:anywhere;color:var(--accent-deep)"><u>https://github.com/bjzhb666/DESA</u></a>.</p>
       </div>
       <div class="zh">
         <p>模型合并可以将多位专家整合成一个模型，无需重新训练，也不会增加推理成本。现有合并方法大多针对监督微调设计，未充分考虑可验证奖励强化学习（RLVR）所产生的参数更新具有怎样的独特结构。</p>
         <p>我们发现，RLVR 任务向量有两个对合并尤为重要的特性。一是低精度表示下的表观稀疏性，二是不同专家的更新能量差异很大。这使得基于稀疏化的启发式规则变得不可靠，也使现有谱方法按照各专家保留下来的能量分配预算，造成交付能量分配不均，进而显著影响合并后各领域的能力恢复程度。</p>
         <p>基于这一观察，我们提出交付能量谱分配方法（DESA）。它保留共享谱基，显式调整每位专家实际贡献给合并更新的能量。DESA 可控地均衡各专家的能量预算，同时为对预算削减敏感的专家设置保留下限，避免分配不足。</p>
         <p>在语言和视觉语言两组 RLVR 专家池中，DESA 的平均准确率和平均恢复率都超过了有竞争力的基线。这些结果表明，显式分配交付能量是合并强化学习专家的关键。</p>
+        <p>代码已发布在 <a href="https://github.com/bjzhb666/DESA" style="overflow-wrap:anywhere;color:var(--accent-deep)"><u>https://github.com/bjzhb666/DESA</u></a>。</p>
       </div>
       <a class="text-action" href="DESA.pdf" target="_blank" rel="noopener"><span data-zh="阅读英文原文">Read the paper</span><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
     </div>

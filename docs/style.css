@@ -289,6 +289,10 @@ dialog::backdrop {background:#15214a52;backdrop-filter:blur(6px);-webkit-backdro
 
 /* Adapt the reading column, illustrations and controls to smaller screens. */
 .domain-choice {display:none}
+@media (max-width:600px), (min-width:761px) and (max-width:1260px) {
+  .actions {display:grid;grid-template-columns:repeat(2,1fr);max-width:360px}
+  .actions .btn {width:100%}
+}
 @media (max-width:1170px) {
   .wrap {width:89%}
   .art {right:-4.5%;width:56%}
@@ -391,7 +395,7 @@ dialog::backdrop {background:#15214a52;backdrop-filter:blur(6px);-webkit-backdro
   .paper-name.zh {font-size:clamp(22px,5.7vw,31px)}
   .byline {margin-top:21px;font-size:clamp(13.5px,2.54vw,16px);justify-content:center;gap:2px 1.26em}
   .affiliations {justify-content:center;max-width:39em;margin:13px auto 0;column-gap:1em;line-height:1.6}
-  .actions {justify-content:center;margin-top:22px}
+  .actions {justify-content:center;margin:22px auto 0}
   .actions .btn {font-size:14px;padding-inline:20px;min-height:45px;gap:8px}
   .art {position:relative;top:0;right:auto;width:min(107%,500px);margin:8px auto 0;transform:none;align-self:center;flex-shrink:0}
   .art::before {inset:0 -5% -6%;background-size:15px 15px}
@@ -434,7 +438,7 @@ dialog::backdrop {background:#15214a52;backdrop-filter:blur(6px);-webkit-backdro
   .sweep>div {grid-template-columns:1fr;padding:20px;gap:26px;justify-items:center}
   .sweep img {max-width:360px}
   .citation-layout>div:first-child {display:block}
-  .citation-links {margin-top:12px}
+  .citation-links {margin-top:12px;flex-wrap:wrap;gap:4px 18px}
   .bib {padding:18px 20px}
   .bib pre {font-size:12.5px}
   .dialog-inner {padding:10px 24px 22px}

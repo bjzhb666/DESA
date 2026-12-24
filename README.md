@@ -2,7 +2,7 @@
 
 **Accepted at ICLR 2027** · 本文已被 ICLR 2027 录用 · [CC BY-NC-SA 4.0](LICENSE)
 
-[Project page · 中文 / English](https://bjzhb666.github.io/DESA/) · [Paper](docs/DESA.pdf) · [BibTeX](docs/DESA.bib) · [Downloads](#models-and-evaluation) · [Expert models](#expert-models) · [Merge recipe](desa.yml) · [Evaluation](#evaluate-a-checkpoint)
+[Project page · 中文 / English](https://bjzhb666.github.io/DESA/) · [Paper](docs/DESA.pdf) · [arXiv](https://arxiv.org/abs/2612.39741) · [BibTeX](docs/DESA.bib) · [Downloads](#models-and-evaluation) · [Expert models](#expert-models) · [Merge recipe](desa.yml) · [Evaluation](#evaluate-a-checkpoint)
 
 Hongbo Zhao<sup>∗</sup>, Fanhu Zeng<sup>∗</sup>, Mingkun Yang<sup>∗</sup>, Fei Zhu, Zhibo Yang<sup>†</sup>, Shuai Bai, Gaofeng Meng, Zhaoxiang Zhang<sup>†</sup>
 
