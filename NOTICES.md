@@ -24,4 +24,6 @@ The math expert fine-tunes Qwen2.5-7B-Instruct with GRPO on [DAPO-Math-17k](http
 
 ## Evaluation
 
-The evaluation kit credits the benchmark and code authors in `data_sources.md` and `NOTICE.md`. Individual datasets retain their original terms. Five inputs without an explicit redistribution license in their dataset cards are fetched from their publishers at pinned revisions. The package verifies all 696 input files against their SHA-256 digests.
+The [DESA-Eval kit](README.md#models-and-evaluation) credits the benchmark and code authors in `data_sources.md` and `NOTICE.md`. Individual datasets retain their original terms.
+
+The kit bundles 689 files. Its MMLU-Pro subset contains only the 818 health questions from [TIGER-Lab's test split](https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro/tree/b189ec765aa7ed75c8acfea42df31fdae71f97be). Four additional inputs come directly from their publishers at pinned revisions because their dataset cards do not specify redistribution terms. The preparation script verifies all 693 files against their SHA-256 digests.

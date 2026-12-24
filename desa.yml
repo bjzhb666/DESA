@@ -15,7 +15,6 @@ models:
 merge_method: desa
 parameters:
   beta: 1.5
-  gate_p: 0.0
   scaling_coefficient: 1.25
   energy_preserve: true
 dtype: bfloat16

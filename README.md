@@ -70,13 +70,13 @@ PYTHONHASHSEED=0 python run_desa.py desa.yml ./merged-desa \
   --cuda --read-to-gpu --random-seed 1234 --num-threads 8 --out-shard-size 5B -v
 ```
 
-The preset uses equal weights, `beta=1.5`, `gate_p=0` and energy preservation. The paper and [desa.yml](desa.yml) set the GiGPO retention floor to `0.88` and the global scale to `1.25`. All other floors are zero. For the full-precision values saved with the evaluated checkpoint, use [mergekit_config.yml](https://huggingface.co/z-hb/DESA-7B/blob/main/mergekit_config.yml).
+The preset uses equal weights, `beta=1.5` and energy preservation. The paper and [desa.yml](desa.yml) set the GiGPO retention floor to `0.88` and the global scale to `1.25`. All other floors are zero. For the full-precision values saved with the evaluated checkpoint, use [mergekit_config.yml](https://huggingface.co/z-hb/DESA-7B/blob/main/mergekit_config.yml).
 
 The original experiment used a modified MergeKit 0.1.4 and Transformers 4.57.6. This release ports the method to the [pinned MergeKit 0.1.5 API](https://github.com/arcee-ai/mergekit/tree/add55c029182bbbc6f45b8867eee160ff0195bfe). The implementation retains the original inverse square root convention, `1 / (sqrt(abs(λ)) + 1e-12)`. For a direct comparison with the paper, use the released checkpoint. Numerical results can vary across libraries and hardware. If you serve a fresh merge with an older Transformers version, check that it reads `rope_theta=1000000`.
 
 ## Evaluate a checkpoint
 
-Download `DESA-Eval.zip` using the [DESA-Eval links](#models-and-evaluation). The package includes all five scoring pipelines, two CSV files and a checksum manifest. The following commands prepare the exact benchmark inputs and preview the evaluation jobs without running inference.
+Download `DESA-Eval.zip` using the [DESA-Eval links](#models-and-evaluation). The package covers the 17 language benchmarks listed in Tables 8, 11 and 12 of the [paper](docs/DESA.pdf). It includes five scoring pipelines, two CSV files and a checksum manifest. The following commands prepare the benchmark inputs and preview the evaluation jobs without running inference.
 
 ```bash
 unzip DESA-Eval.zip

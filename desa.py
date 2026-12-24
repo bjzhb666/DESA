@@ -16,13 +16,11 @@ from mergekit.merge_methods.base import (
 from mergekit.merge_methods.easy_define import merge_method
 
 
-def _sqrt_and_invsqrt(G: torch.Tensor):
-    """Return diag(G^{1/2}) and G^{-1/2} from one eigendecomposition."""
+def _invsqrt(G: torch.Tensor) -> torch.Tensor:
+    """Compute the inverse square root of a pooled Gram matrix."""
     lam, q = torch.linalg.eigh(G)
     root = torch.sqrt(torch.abs(lam))
-    inv = q @ torch.diag(1.0 / (root + 1e-12)) @ q.mT
-    diag_root = (q.pow(2) * root.unsqueeze(0)).sum(1)
-    return diag_root, inv
+    return q @ torch.diag(1.0 / (root + 1e-12)) @ q.mT
 
 
 def _retention_floor(
@@ -55,7 +53,6 @@ def _retention_floor(
 def _desa_orthogonalize(
     deltas: List[torch.Tensor],
     beta: float,
-    gate_p: float,
     energy_preserve: bool,
     floor: List[float],
 ) -> torch.Tensor:
@@ -109,15 +106,12 @@ def _desa_orthogonalize(
     sum_v = torch.index_select(sum_v, 0, indices)
     block = torch.index_select(block, 0, indices)
 
-    # Each Gram decomposition gives the whitening transform and the alignment.
-    align_u, u_orth = _sqrt_and_invsqrt(sum_u.mT @ sum_u)
-    align_v, v_orth = _sqrt_and_invsqrt(sum_v @ sum_v.mT)
-    gate = (align_u * align_v).clamp_min(0.0).pow(gate_p)
-    s_gated = gate * sum_s
+    u_orth = _invsqrt(sum_u.mT @ sum_u)
+    v_orth = _invsqrt(sum_v @ sum_v.mT)
 
     # Allocate energy per expert, excluding the zero-padded slots.
     paid = torch.zeros(N, device=device, dtype=compute_dtype)
-    paid.index_add_(0, block.clamp_min(0), s_gated.pow(2) * (block >= 0))
+    paid.index_add_(0, block.clamp_min(0), sum_s.pow(2) * (block >= 0))
     if phi is None:
         # Skip renormalization for all-zero floors to preserve rounding.
         alpha = torch.where(paid > 0, paid.pow(-0.5 * beta), torch.ones_like(paid))
@@ -127,8 +121,8 @@ def _desa_orthogonalize(
         alpha = torch.where(
             paid > 0, (t / paid).clamp_min(0.0).sqrt(), torch.ones_like(paid)
         )
-    s_alloc = s_gated * torch.where(
-        block >= 0, alpha[block.clamp_min(0)], torch.ones_like(s_gated)
+    s_alloc = sum_s * torch.where(
+        block >= 0, alpha[block.clamp_min(0)], torch.ones_like(sum_s)
     )
 
     # Restore the total top-k energy before applying the global scale.
@@ -160,6 +154,9 @@ def desa_merge(
     floor: PerNonBase[float] = 0.0,
 ) -> torch.Tensor:
     """Merge weighted task vectors with a retention floor for each expert."""
+    # The released checkpoint's mergekit_config.yml explicitly sets gate_p to zero.
+    if gate_p != 0.0:
+        raise ValueError("DESA supports only gate_p=0.")
     base_tensor = group.base.tensor
     experts = group.non_base
     if not experts:
@@ -174,7 +171,6 @@ def desa_merge(
         merged_delta = _desa_orthogonalize(
             deltas,
             beta=beta,
-            gate_p=gate_p,
             energy_preserve=energy_preserve,
             floor=floor.values_for(experts),
         )
